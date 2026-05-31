@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
-import { createServerSupabaseClient } from '@/../../lib/supabase/server'  // Fixed import path
-import { generateResume } from '@/../../lib/gemini'  // Fixed import path
-import { calculateAtsScore } from '@/../../lib/atsScore'  // Fixed import path
+import { createServerSupabaseClient } from '@/lib/supabase/server'  // Fixed import path
+import { generateResume } from '@/lib/gemini'  // Fixed import path
+import { calculateAtsScore } from '@/lib/atsScore' // Fixed import path
 
 /**
  * POST handler for resume generation
