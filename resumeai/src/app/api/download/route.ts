@@ -1,11 +1,11 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse } from 'next/server'
-import { createServerSupabaseClient } from '@/../lib/supabase/server'
+import { createServerSupabaseClient } from '@/lib/supabase/server'
 import {
   generateResumePdf,
   generateCoverLetterPdf,
   createFilename
-} from '@/../lib/pdf'
+} from '@/lib/pdf'
 import { ResumeJSON } from '@/../types/resume'
 
 export async function POST(request: Request) {

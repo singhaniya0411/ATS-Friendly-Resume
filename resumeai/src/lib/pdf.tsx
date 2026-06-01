@@ -2,8 +2,8 @@
 import { renderToBuffer } from '@react-pdf/renderer'
 import React from 'react'
 import { ResumeJSON } from '@/../types/resume'
-import ResumeDoc from '@/../components/resume/ResumeDoc'
-import CoverLetterDoc from '@/../components/resume/CoverLetterDoc'
+import ResumeDoc from '@/components/resume/ResumeDoc'
+import CoverLetterDoc from '@/components/resume/CoverLetterDoc'
 
 export async function generateResumePdf(
   data: ResumeJSON
