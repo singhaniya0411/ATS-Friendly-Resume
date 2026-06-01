@@ -44,7 +44,7 @@ export default function BlurredPreview({ resumeData, isPaid, atsScore }: Props) 
             {resumeData.education?.map((edu, i) => (
               <div key={i}>
                 <div className="flex justify-between">
-                  <span className="text-sm font-semibold">{edu.degree} in {edu.branch}</span>
+                  <span className="text-sm font-semibold text-gray-700">{edu.degree} in {edu.branch}</span>
                   <span className="text-xs text-gray-500">{edu.years}</span>
                 </div>
                 <p className="text-sm text-gray-600">{edu.college}</p>
@@ -92,7 +92,7 @@ export default function BlurredPreview({ resumeData, isPaid, atsScore }: Props) 
             {/* Achievements */}
             {resumeData.achievements?.length > 0 && (
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-widest mb-2 border-t border-gray-800 pt-2">
+                <h3 className="text-xs font-bold uppercase tracking-widest mb-2 border-t border-gray-800 pt-2 text-gray-600">
                   Achievements
                 </h3>
                 {resumeData.achievements.map((a, i) => (
@@ -107,28 +107,28 @@ export default function BlurredPreview({ resumeData, isPaid, atsScore }: Props) 
         {isPaid && (
           <div className="space-y-4">
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-widest mb-2 border-t border-gray-800 pt-2">
+              <h3 className="text-xs font-bold uppercase tracking-widest mb-2 border-t border-gray-800 pt-2 text-gray-800">
                 Technical Skills
               </h3>
               {resumeData.skillGroups?.map((g, i) => (
-                <p key={i} className="text-sm">
-                  <span className="font-semibold">{g.category}: </span>
+                <p key={i} className="text-sm text-gray-700">
+                  <span className="font-semibold text-gray-700">{g.category}: </span>
                   {g.items.join(', ')}
                 </p>
               ))}
             </div>
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-widest mb-2 border-t border-gray-800 pt-2">
+              <h3 className="text-xs font-bold uppercase tracking-widest mb-2 border-t border-gray-800 pt-2 text-gray-800">
                 Projects
               </h3>
               {resumeData.projects?.map((p, i) => (
                 <div key={i} className="mb-3">
                   <div className="flex justify-between">
-                    <span className="text-sm font-semibold">{p.name}</span>
-                    <span className="text-xs text-gray-500">{p.date}</span>
+                    <span className="text-sm font-semibold text-gray-700">{p.name}</span>
+                    <span className="text-xs text-gray-600">{p.date}</span>
                   </div>
                   {p.bullets?.map((b, j) => (
-                    <p key={j} className="text-sm pl-3">• {b}</p>
+                    <p key={j} className="text-sm pl-3 text-gray-700">• {b}</p>
                   ))}
                 </div>
               ))}
