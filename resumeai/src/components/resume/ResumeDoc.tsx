@@ -1,5 +1,5 @@
 import { Document, Page,Text,View,StyleSheet } from "@react-pdf/renderer";
-import { ResumeJSON } from "../../types/resume";
+import { ResumeJSON } from "../../../types/resume";
 import { format } from "path";
 
 // ─────────────────────────────────────────────

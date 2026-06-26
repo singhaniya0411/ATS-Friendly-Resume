@@ -1,19 +1,14 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
-// Routes that require authentication
 const PROTECTED_ROUTES = ['/dashboard', '/preview', '/success']
-
-// Routes only for unauthenticated users (redirect to /generate if logged in)
 const AUTH_ROUTES = ['/login']
 
-export async function middleware(request: NextRequest) {
+// Renamed from 'middleware' to 'proxy' — required in Next.js 16
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
-  let response = NextResponse.next({
-    request,
-  })
+  let response = NextResponse.next({ request })
 
-  // Create Supabase client for middleware
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -35,7 +30,6 @@ export async function middleware(request: NextRequest) {
     }
   )
 
-  // Refresh session — IMPORTANT: keeps session alive
   const { data: { user } } = await supabase.auth.getUser()
 
   const isProtectedRoute = PROTECTED_ROUTES.some(route =>
@@ -45,14 +39,12 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith(route)
   )
 
-  // Not logged in → trying to access protected route → redirect to login
   if (!user && isProtectedRoute) {
     const loginUrl = new URL('/login', request.url)
     loginUrl.searchParams.set('next', pathname)
     return NextResponse.redirect(loginUrl)
   }
 
-  // Already logged in → trying to access login → redirect to generate
   if (user && isAuthRoute) {
     return NextResponse.redirect(new URL('/generate', request.url))
   }
@@ -62,7 +54,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Run middleware on all routes except static files and API routes
     '/((?!_next/static|_next/image|favicon.ico|api/).*)',
   ],
 }

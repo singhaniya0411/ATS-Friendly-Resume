@@ -309,116 +309,126 @@ function SampleResumeSection() {
           <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900">
             Your resume will look like this
           </h2>
-          <p className="text-gray-500 mt-3 max-w-md mx-auto text-sm">
+          <p className="text-gray-500 mt-3 max-w-md mx-auto text-sm mb-3">
             Clean, professional, ATS-safe. No fancy design that confuses parsers.
           </p>
         </div>
 
         {/* Resume mock */}
-        <div className="max-w-2xl mx-auto rounded-2xl overflow-hidden border-2 border-gray-200 shadow-lg bg-white">
-          <div className="px-8 py-7">
-            {/* Header */}
-            <div className="text-center pb-4" style={{ marginTop:'26px',borderBottom: '2px solid #111827' }}>
-              <h3 className="text-2xl font-bold text-gray-900">Arjun Sharma</h3>
-              <p className="text-sm text-gray-600 mt-1">
-                arjun@email.com · +91 98765 43210
-              </p>
-              <p className="text-sm mt-0.5" style={{ color: '#2563eb' }}>
-                linkedin.com/in/arjunsharma · github.com/arjunsharma
-              </p>
-            </div>
+<div className="max-w-2xl mx-auto rounded-2xl overflow-hidden border border-gray-200 shadow-sm bg-white">
+  <div className="px-4 sm:px-8 py-5 sm:py-6">
 
-            {/* Summary */}
-            <div className="mb-4 mt-4">
-              <h4 className="text-xs font-bold uppercase tracking-widest text-gray-800 mb-2">
-                Professional Summary
-              </h4>
-              <p className="text-sm text-gray-700 leading-relaxed">
-                Final year B.Tech Computer Science student at DTU with expertise in
-                full-stack development using React.js and Node.js. Built 3 production-ready
-                projects serving 500+ users. Seeking SDE role at a product-based company.
-              </p>
-            </div>
+    {/* Header */}
+    <div className="text-center pb-4 mb-4 border-b border-gray-200">
+      <h3 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight pt-4">
+        Arjun Sharma
+      </h3>
+      <p className="text-xs sm:text-sm text-gray-500 mt-1 break-all sm:break-normal">
+        <a href="mailto:arjun@email.com">arjun@email.com</a> · <a href="tel:+91 9876543210">+91 98765 43210</a>
+      </p>
+      <p className="text-xs sm:text-sm text-blue-600 mt-0.5 break-all sm:break-normal">
+        <a href="https://www.linkedin.com/in/arjunsharma">LinkedIn</a> · <a href="http://www.github.com/">GitHub</a>
+      </p>
+    </div>
 
-            {/* Education */}
-            <div className="mb-4 pt-4" style={{ borderTop: '1.5px solid #111827' }}>
-              <h4 className="text-xs font-bold uppercase tracking-widest text-gray-800 mb-2">
-                Education
-              </h4>
-              <div className="flex justify-between items-start">
-                <div>
-                  <p className="text-sm font-bold text-gray-900">
-                    B.Tech Computer Science — DTU
-                  </p>
-                  <p className="text-xs text-gray-500">CGPA: 8.4 / 10</p>
-                </div>
-                <span className="text-xs text-gray-500 flex-shrink-0 ml-4">2021 – 2025</span>
-              </div>
-            </div>
+    {/* Summary */}
+    <div className="mb-4">
+      <h4 className="text-sm sm:text-sm font-semibold uppercase tracking-wider text-gray-800 mb-1.5">
+        Professional Summary
+      </h4>
+      <p className="text-sm sm:text-sm text-gray-700 leading-relaxed">
+        Final year B.Tech Computer Science student at DTU with expertise in
+        full-stack development using React.js and Node.js. Built 3 production-ready
+        projects serving 500+ users. Seeking SDE role at a product-based company.
+      </p>
+    </div>
 
-            {/* Skills */}
-            <div className="mb-4 pt-4" style={{ borderTop: '1.5px solid #111827' }}>
-              <h4 className="text-xs font-bold uppercase tracking-widest text-gray-800 mb-2">
-                Technical Skills
-              </h4>
-              <p className="text-sm text-gray-700">
-                <span className="font-semibold">Languages:</span> JavaScript, TypeScript, Python, Java
-              </p>
-              <p className="text-sm text-gray-700">
-                <span className="font-semibold">Frontend:</span> React.js, Next.js, Tailwind CSS
-              </p>
-              <p className="text-sm text-gray-700">
-                <span className="font-semibold">Backend:</span> Node.js, Express.js, REST APIs
-              </p>
-              <p className="text-sm text-gray-700">
-                <span className="font-semibold">Database & Tools:</span> PostgreSQL, MongoDB, Git
-              </p>
-            </div>
-
-            {/* Projects — blurred */}
-            <div className="relative pt-4" style={{ borderTop: '1.5px solid #111827' }}>
-              <h4 className="text-xs font-bold uppercase tracking-widest text-gray-800 mb-2">
-                Projects
-              </h4>
-              <div className="blur-sm select-none pointer-events-none">
-                <div className="flex justify-between items-start mb-0.5">
-                  <p className="text-sm font-bold text-gray-900">
-                    ResumeAI — Next.js, Gemini API, Supabase
-                  </p>
-                  <span className="text-xs text-gray-500 ml-4 flex-shrink-0">Jan 2025</span>
-                </div>
-                <p className="text-sm text-gray-700 pl-3">
-                  • Built a SaaS generating ATS-optimised resumes for 200+ students,
-                  reducing writing time by 95%
-                </p>
-                <p className="text-sm text-gray-700 pl-3">
-                  • Implemented Razorpay payments with HMAC verification and Supabase
-                  RLS for secure data isolation
-                </p>
-              </div>
-              {/* Gradient overlay on blurred section */}
-              <div
-                className="absolute bottom-0 left-0 right-0 h-16 pointer-events-none"
-                style={{ background: 'linear-gradient(to top, #ffffff, transparent)' }}
-              />
-            </div>
-          </div>
-
-          {/* CTA bar at bottom of mock */}
-          <div
-            className="px-6 py-4 flex items-center justify-between border-t"
-            style={{ background: '#eef2ff', borderColor: '#c7d2fe'}}>
-            <p className="text-sm font-semibold" style={{ color: '#3730a3' ,marginTop:'14px',marginBottom:'14px'}}>
-              Your resume will look like this ↑
-            </p>
-            <Link
-              href="/generate"
-              className="text-sm font-bold px-4 py-2 rounded-lg text-white transition-colors"
-              style={{ background: '#4f46e5',marginTop:'14px',marginBottom:'14px' }}>
-              Generate mine →
-            </Link>
-          </div>
+    {/* Education */}
+    <div className="mb-4 pt-3 border-t border-gray-200">
+      <h4 className="text-sm sm:text-sm font-semibold uppercase tracking-wider text-gray-800 mb-1.5">
+        Education
+      </h4>
+      <div className="flex justify-between items-start gap-2">
+        <div className="min-w-0">
+          <p className="text-sm sm:text-sm font-semibold text-gray-900 leading-snug">
+            B.Tech Computer Science — DTU
+          </p>
+          <p className="text-xs sm:text-xs text-gray-500 mt-0.5">CGPA: 8.4 / 10</p>
         </div>
+        <span className="text-xs sm:text-xs text-gray-500 flex-shrink-0 whitespace-nowrap">
+          2021 – 2025
+        </span>
+      </div>
+    </div>
+
+    {/* Skills */}
+    <div className="mb-4 pt-3 border-t border-gray-200">
+      <h4 className="text-sm sm:text-sm font-semibold uppercase tracking-wider text-gray-800 mb-1.5">
+        Technical Skills
+      </h4>
+      <div className="space-y-0.5">
+        {[
+          { label: 'Languages', value: 'JavaScript, TypeScript, Python, Java' },
+          { label: 'Frontend', value: 'React.js, Next.js, Tailwind CSS' },
+          { label: 'Backend', value: 'Node.js, Express.js, REST APIs' },
+          { label: 'Database & Tools', value: 'PostgreSQL, MongoDB, Git' },
+        ].map((skill, i) => (
+          <p key={i} className="text-sm sm:text-sm text-gray-700 leading-snug">
+            <span className="font-medium">{skill.label}:</span> {skill.value}
+          </p>
+        ))}
+      </div>
+    </div>
+
+    {/* Projects (fully visible – no blur) */}
+    <div className="pt-3 border-t border-gray-200">
+      <h4 className="text-sm sm:text-sm font-semibold uppercase tracking-wider text-gray-800 mb-1.5">
+        Projects
+      </h4>
+
+      {/* Sample project 1 */}
+      <div className="flex justify-between items-start gap-2 mb-1">
+        <p className="text-sm sm:text-sm font-semibold text-gray-900 leading-snug">
+          ResumeAI — Next.js, Gemini API, Supabase
+        </p>
+        <span className="text-xs sm:text-xs text-gray-500 flex-shrink-0 whitespace-nowrap">
+          Jan 2025
+        </span>
+      </div>
+      <ul className="list-disc list-inside text-sm sm:text-sm text-gray-700 space-y-0.5 pl-1">
+        <li>Built a SaaS generating ATS-optimised resumes for 200+ students, reducing writing time by 95%</li>
+        <li>Implemented Razorpay payments with HMAC verification and Supabase RLS for secure data isolation</li>
+      </ul>
+
+      {/* Sample project 2 (optional) */}
+      <div className="flex justify-between items-start gap-2 mt-3 mb-1">
+        <p className="text-sm sm:text-sm font-semibold text-gray-900 leading-snug">
+          DevConnect — React, Firebase
+        </p>
+        <span className="text-xs sm:text-xs text-gray-500 flex-shrink-0 whitespace-nowrap">
+          Aug 2024
+        </span>
+      </div>
+      <ul className="list-disc list-inside text-sm sm:text-sm text-gray-700 space-y-0.5 pl-1">
+        <li>Social platform for developers; real-time chat & collaboration, 1k+ active users</li>
+        <li>Implemented OAuth, notifications, and responsive mobile-first design</li>
+      </ul>
+    </div>
+  </div>
+
+  {/* CTA bar – clean and professional */}
+  <div className="px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-gray-200 bg-gray-50">
+    <p className="text-sm font-medium text-gray-700 text-center sm:text-left">
+      Your resume will look like this ↑
+    </p>
+    <Link
+      href="/generate"
+      className=" sm:w-auto text-center text-sm font-semibold px-5 py-2.5 rounded-lg border transition-colors " style={{backgroundColor:'bg-gray-900', color:'blue'}}
+    >
+      Generate mine →
+    </Link>
+  </div>
+</div>
       </div>
     </section>
   )

@@ -1,5 +1,5 @@
 import { is } from 'zod/locales';
-import { FormData, PersonalInfo,Education,Project, Experience, TargetInfo, SkillGroup } from './../types/resume';
+import { FormData, PersonalInfo,Education,Project, Experience, TargetInfo, SkillGroup } from '../../types/resume';
 'use-client'
 import { useState,useEffect,useCallback } from "react"
 

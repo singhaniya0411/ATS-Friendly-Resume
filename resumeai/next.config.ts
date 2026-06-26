@@ -1,8 +1,7 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  experimental: {
-    serverComponentsExternalPackages: ['@react-pdf/renderer'],
-  },
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  serverExternalPackages:['@react-pdf/renderer']
 }
 
-module.exports = nextConfig
+export default nextConfig
