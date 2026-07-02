@@ -6,6 +6,9 @@ interface SkillsData {
   frontend: string[]
   backend: string[]
   tools: string[]
+  aiml: string[]
+  framework: string[]
+  vector_databases: string[]
 }
 
 interface Props {
@@ -18,6 +21,19 @@ const SUGGESTIONS = {
   languages: ['JavaScript', 'TypeScript', 'Python', 'Java', 'C++', 'C', 'Go', 'Rust', 'Kotlin', 'Swift', 'PHP', 'Ruby', 'R', 'MATLAB'],
   frontend: ['React.js', 'Next.js', 'Vue.js', 'Angular', 'Tailwind CSS', 'Bootstrap', 'HTML5', 'CSS3', 'Redux', 'jQuery', 'Sass/SCSS', 'Three.js'],
   backend: ['Node.js', 'Express.js', 'Django', 'Flask', 'FastAPI', 'Spring Boot', 'REST APIs', 'GraphQL', 'gRPC', 'Microservices', 'Socket.io', 'Firebase'],
+  aiml: [
+    'Machine Learning', 'Deep Learning', 'Supervised Learning', 'Unsupervised Learning', 
+    'Reinforcement Learning', 'Generative AI (GenAI)', 'Natural Language Processing (NLP)', 
+    'Computer Vision', 'Retrieval-Augmented Generation (RAG)', 'Fine-Tuning', 
+    'Prompt Engineering', 'Large Language Models (LLMs)'
+  ],
+  framework: [
+    'PyTorch', 'TensorFlow', 'Keras', 'JAX', 'Scikit-learn', 'LangChain', 'LlamaIndex', 
+    'Hugging Face Transformers', 'NumPy', 'Pandas', 'OpenCV', 'XGBoost'
+  ],
+  vector_databases: [
+    'Pinecone', 'Milvus', 'ChromaDB', 'Weaviate', 'Qdrant', 'Faiss', 'PGVector'
+  ],
   tools: ['Git', 'GitHub', 'Docker', 'Kubernetes', 'AWS', 'GCP', 'Azure', 'PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'Supabase', 'Vercel', 'Postman', 'Linux', 'VS Code', 'Figma', 'Jira'],
 }
 
@@ -26,7 +42,13 @@ const SECTIONS = [
   { key: 'frontend' as const, label: 'Frontend Technologies', tip: 'e.g. React.js, Next.js, Tailwind CSS' },
   { key: 'backend' as const, label: 'Backend & APIs', tip: 'e.g. Node.js, Express.js, REST APIs' },
   { key: 'tools' as const, label: 'Databases, Tools & DevOps', tip: 'e.g. PostgreSQL, Git, Docker, AWS' },
+  {key: 'aiml' as const, label:'AI-ML Technologies',tip:'e.g. NLP, Supervised Learning, RAG'},
+  {key:'framework' as const, label:'Frameworks & Library',tip:'e.g. Numpy, Keras, Scikit-Learn'},
+  {key:'vector_databases' as const, label:'Vector Databases',tip:'e.g. Pinecone, ChromaDB, Faiss'}
 ]
+
+
+
 
 export default function Step3Skills({ data, onChange }: Props) {
   return (

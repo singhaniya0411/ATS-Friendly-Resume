@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useState,useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useResumeForm } from '@/hooks/useResumeForm'
 import { createClient } from '@/lib/supabase/client'
@@ -9,7 +9,16 @@ import Step2Education from './steps/Step2Education'
 import Step3Skills from './steps/Step3Skills'
 import Step4Projects from './steps/Step4Project'
 import Step5Target from './steps/Step5Target'
+import { FormData } from '../../../types/resume'
 import LoadingSpinner from '@/components/ui/LoadingSpinner'
+
+
+
+interface ResumeFormProps{
+  initialData?:FormData
+  resumeId?:string
+  mode?:'generate' | 'regenerate'
+}
 
 // ─── Validation per step ───
 function validateStep(step: number, formData: any): string | null {
@@ -60,14 +69,54 @@ const LOADING_MESSAGES = [
   'Almost done...',
 ]
 
-export default function ResumeForm() {
+export default function ResumeForm(
+  {
+    initialData,
+    resumeId:existingResumeId,
+    mode = 'generate',
+  }:ResumeFormProps
+) {
   const router = useRouter()
   const supabase = createClient()
   const form = useResumeForm()
 
+
+  useEffect(() => {
+    if (initialData && form.isLoaded) {
+      form.updatePersonal(initialData.personal)
+      initialData.education.forEach((edu, i) => {
+        if (i === 0) {
+          form.updateEducation(0, edu)
+        } else {
+          form.addEducation()
+          setTimeout(() => form.updateEducation(i, edu), 50)
+        }
+      })
+      form.updateSkill('languages', initialData.skills.languages)
+      form.updateSkill('frontend', initialData.skills.frontend)
+      form.updateSkill('backend', initialData.skills.backend)
+      form.updateSkill('tools', initialData.skills.tools)
+      form.updateSkill('aiml', initialData.skills.aiml)
+      form.updateSkill('framework', initialData.skills.framework)
+      form.updateSkill('vector_databases', initialData.skills.vector_databases)
+
+      initialData.projects.forEach((proj, i) => {
+        if (i === 0) {
+          form.updateProject(0, proj)
+        } else {
+          form.addProject()
+          setTimeout(() => form.updateProject(i, proj), 50)
+        }
+      })
+      form.updateTarget(initialData.target)
+    }
+  }, [initialData, form.isLoaded])
+
   const [error, setError] = useState('')
   const [isGenerating, setIsGenerating] = useState(false)
   const [loadingMessage, setLoadingMessage] = useState(LOADING_MESSAGES[0])
+
+  
 
   // Rotate loading messages
   const startLoadingMessages = () => {
@@ -92,67 +141,83 @@ export default function ResumeForm() {
 
   // ─── Submit — create DB row then call AI ───
   const handleSubmit = async () => {
-    // Final validation
-    const validationError = validateStep(5, form.formData)
-    if (validationError) {
-      setError(validationError)
+  const validationError = validateStep(5, form.formData)
+  if (validationError) { setError(validationError); return }
+  setError('')
+  setIsGenerating(true)
+  const interval = startLoadingMessages()
+
+  try {
+    const { data: { session } } = await supabase.auth.getSession()
+    if (!session) {
+      router.push('/login?next=/generate')
       return
     }
-    setError('')
-    setIsGenerating(true)
-    const interval = startLoadingMessages()
 
-    try {
-      // ─── 1. Check auth ───
-      const { data: { session } } = await supabase.auth.getSession()
-      if (!session) {
-        // Save form data first, then redirect to login
-        router.push('/login?next=/generate')
-        return
-      }
-
-      // ─── 2. Create resume row in DB ───
-      const { data: resumeRow, error: insertError } = await supabase
-        .from('resumes')
-        .insert({
-          user_id: session.user.id,
-          form_data: form.formData,
-          target_role: form.formData.target.role,
-          status: 'pending',
-        })
-        .select('id')
-        .single()
-
-      if (insertError || !resumeRow) {
-        throw new Error('Failed to create resume record. Please try again.')
-      }
-
-      // ─── 3. Call generate API ───
-      const response = await fetch('/api/generate', {
+    // ─── REGENERATE MODE: use existing resume ID ───
+    if (mode === 'regenerate' && existingResumeId) {
+      const response = await fetch('/api/regenerate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           formData: form.formData,
-          resumeId: resumeRow.id,
+          resumeId: existingResumeId,
         }),
       })
-
       const result = await response.json()
+      console.log(response.status)
+      console.log(result)
 
       if (!response.ok || !result.success) {
-        throw new Error(result.error || 'AI generation failed. Please try again.')
+        throw new Error(result.error || 'Regeneration failed')
       }
 
-      // ─── 4. Success → go to preview ───
       clearInterval(interval)
-      router.push(`/preview?id=${resumeRow.id}`)
-
-    } catch (err: any) {
-      clearInterval(interval)
-      setError(err.message || 'Something went wrong. Please try again.')
-      setIsGenerating(false)
+      form.resetForm()
+      router.push(`/preview?id=${existingResumeId}&regenerated=true`)
+      return
     }
+
+    // ─── GENERATE MODE: create new DB row ───
+    const { data: resumeRow, error: insertError } = await supabase
+      .from('resumes')
+      .insert({
+        user_id: session.user.id,
+        form_data: form.formData,
+        target_role: form.formData.target.role,
+        status: 'pending',
+      })
+      .select('id')
+      .single()
+
+    if (insertError || !resumeRow) {
+      throw new Error('Failed to create resume record.')
+    }
+
+    const response = await fetch('/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        formData: form.formData,
+        resumeId: resumeRow.id,
+      }),
+    })
+
+    const result = await response.json()
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || 'AI generation failed.')
+    }
+
+    clearInterval(interval)
+    form.resetForm()
+    router.push(`/preview?id=${resumeRow.id}`)
+
+  } catch (err: any) {
+    clearInterval(interval)
+    setError(err.message || 'Something went wrong.')
+    setIsGenerating(false)
   }
+}
 
   // ─────────────────────────────────────────────
   // RENDER
@@ -240,6 +305,7 @@ export default function ResumeForm() {
             disabled={isGenerating}
             className="px-8 py-2.5 text-sm font-semibold bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-50 transition-colors shadow-sm flex items-center gap-2"
           >
+            {mode==='regenerate'?'🔄 Regenerate Resume' : '✨ Generate My Resume'}
             ✨ Generate My Resume
           </button>
         )}

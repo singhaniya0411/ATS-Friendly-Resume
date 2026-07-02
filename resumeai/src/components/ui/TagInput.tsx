@@ -10,7 +10,7 @@ interface TagInputProps {
 }
 
 export default function TagInput({
-  tags,
+  tags = [],
   onChange,
   placeholder = 'Type and press Enter',
   suggestions = [],
@@ -23,15 +23,15 @@ export default function TagInput({
   const addTag = (value: string) => {
     const trimmed = value.trim()
     if (!trimmed) return
-    if (tags.includes(trimmed)) return
-    if (tags.length >= maxTags) return
-    onChange([...tags, trimmed])
+    if (safeTags.includes(trimmed)) return
+    if (safeTags.length >= maxTags) return
+    onChange([...safeTags, trimmed])
     setInputValue('')
     setShowSuggestions(false)
   }
 
   const removeTag = (index: number) => {
-    onChange(tags.filter((_, i) => i !== index))
+    onChange(safeTags.filter((_, i) => i !== index))
   }
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -39,13 +39,14 @@ export default function TagInput({
       e.preventDefault()
       addTag(inputValue)
     }
-    if (e.key === 'Backspace' && !inputValue && tags.length > 0) {
-      removeTag(tags.length - 1)
+    if (e.key === 'Backspace' && !inputValue && safeTags.length > 0) {
+      removeTag(safeTags.length - 1)
     }
   }
 
+  const safeTags = tags ?? []
   const filteredSuggestions = suggestions.filter(
-    s => s.toLowerCase().includes(inputValue.toLowerCase()) && !tags.includes(s)
+    s => s.toLowerCase().includes(inputValue.toLowerCase()) && !safeTags.includes(s)
   ).slice(0, 6)
 
   return (
@@ -54,7 +55,7 @@ export default function TagInput({
         className="min-h-[44px] w-full border border-gray-300 rounded-lg px-3 py-2 flex flex-wrap gap-1.5 cursor-text focus-within:border-indigo-500 focus-within:ring-1 focus-within:ring-indigo-500 transition-colors"
         onClick={() => inputRef.current?.focus()}
       >
-        {tags.map((tag, i) => (
+        {safeTags.map((tag, i) => (
           <span
             key={i}
             className="inline-flex items-center gap-1 bg-indigo-50 text-indigo-700 text-sm px-2.5 py-0.5 rounded-full border border-indigo-200"
@@ -79,7 +80,7 @@ export default function TagInput({
           }}
           onKeyDown={handleKeyDown}
           onBlur={() => setTimeout(() => setShowSuggestions(false), 150)}
-          placeholder={tags.length === 0 ? placeholder : ''}
+          placeholder={safeTags.length === 0 ? placeholder : ''}
           className="flex-1 min-w-[120px] outline-none text-sm text-gray-700 bg-transparent placeholder-gray-400"
         />
       </div>

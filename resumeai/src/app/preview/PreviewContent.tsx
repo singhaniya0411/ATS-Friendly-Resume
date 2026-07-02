@@ -2,21 +2,25 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
-import { ResumeJSON, ResumeRow } from '@/../types/resume'
+import { ResumeJSON, ResumeRow,ResumeRowV2 } from '@/../types/resume'
 import { getScoreLabel } from '@/lib/atsScore'
 import BlurredPreview from '@/components/resume/BlurredPreview'
 import PaymentButton from '@/components/ui/PaymentButton'
 import Navbar from '@/components/ui/Navbar'
 import LoadingSpinner from '@/components/ui/LoadingSpinner'
 import { User } from '@supabase/supabase-js'
+import JdMatchScore from '@/components/resume/JdMatchScore'
+import KeywordGap from '@/components/resume/KeywordGap'
+
 
 export default function PreviewPage() {
   const searchParams = useSearchParams()
+  const isRegenerated = searchParams.get('regenerated')==='true'
   const router = useRouter()
   const supabase = createClient()
   const resumeId = searchParams.get('id')
 
-  const [resume, setResume] = useState<ResumeRow | null>(null)
+  const [resume, setResume] = useState<ResumeRowV2 | null>(null)
   const [user, setUser] = useState<User>()
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -46,7 +50,7 @@ export default function PreviewPage() {
         return
       }
 
-      setResume(data as ResumeRow)
+      setResume(data as ResumeRowV2)
     } catch (err: any) {
       setError(err.message || 'Failed to load resume')
     } finally {
@@ -110,6 +114,14 @@ export default function PreviewPage() {
   return (
     <>
       <Navbar />
+      {isRegenerated && (
+      <div
+          className="fixed top-16 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-5 py-3 rounded-xl shadow-lg text-sm font-medium text-white"
+          style={{ background: '#059669' }}
+        >
+          ✅ Resume regenerated successfully!
+        </div>
+      )}
       <main className="min-h-screen bg-gray-50 py-8 px-4">
         <div className="max-w-5xl mx-auto">
 
@@ -141,6 +153,22 @@ export default function PreviewPage() {
             <div className="lg:col-span-2">
               <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sticky top-20">
 
+
+                {/* JD Match Score — only shown if JD was provided */}
+                {resume.jd_text && resume.jd_match_score > 0 && (
+                  <JdMatchScore
+                    score={resume.jd_match_score}
+                    reason={resume.jd_match_reason || ''}
+                  />
+                )}
+
+                {/* Keyword Gap — only shown if JD was provided */}
+                {resume.jd_text && (
+                  <KeywordGap
+                    present={resume.keywords_present || []}
+                    missing={resume.keywords_missing || []}
+                  />
+                )}
                 {/* ATS Score */}
                 <div className="flex items-center gap-3 mb-5 p-3 bg-gray-50 rounded-xl">
                   <div

@@ -7,20 +7,48 @@ interface Props {
 }
 
 const ROLES = [
+  // --- Core Software Engineering ---
   'Software Development Engineer (SDE)',
   'Frontend Developer',
   'Backend Developer',
   'Full Stack Developer',
+  'Mobile Application Engineer',
+  'Android Developer',
+  'iOS Developer',
+  'Embedded Systems Engineer',
+  'Blockchain Developer',
+
+  // --- Data, AI & Machine Learning ---
   'Data Analyst',
   'Data Scientist',
   'Machine Learning Engineer',
+  'AI Engineer',
+  'MLOps Engineer',
+  'Data Engineer',
+  'Computer Vision Engineer',
+  'NLP Engineer',
+
+  // --- DevOps, Cloud & Infrastructure ---
   'DevOps Engineer',
-  'Android Developer',
-  'iOS Developer',
-  'QA / Test Engineer',
+  'Cloud Engineer',
+  'Site Reliability Engineer (SRE)',
+  'Platform Engineer',
+  'Cybersecurity Analyst',
+
+  // --- Product, Design & Management ---
   'Product Manager',
+  'Technical Product Manager (TPM)',
+  'Project Manager',
   'Business Analyst',
-]
+  'UI/UX Designer',
+  'Product Designer',
+
+  // --- Quality & Systems ---
+  'QA / Test Engineer',
+  'Automation Test Engineer',
+  'Systems Administrator',
+  'Scrum Master'
+];
 
 const COMPANY_TYPES = [
   { id: 'product', label: 'Product Companies', desc: 'Flipkart, Swiggy, CRED, Zepto, etc.' },
@@ -139,6 +167,48 @@ export default function Step5Target({ data, onChange }: Props) {
           className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 resize-none text-gray-500"
         />
         <p className="mt-1 text-xs text-gray-400">{data.about.length}/300 characters</p>
+      </div>
+
+      {/* Job Description - The Key feature (phase2)*/}
+
+      <div>
+        <label className='block text-sm font-medium text-gray-700 mb-1'>
+          Paste the job description{' '}
+          <span className='font-semibold' style={{color:'#4f46e5'}}>
+            (strongly recommended)
+          </span>
+        </label>
+
+        {/* Why it matters - shown above textarea */}
+        <div className='mb-2 px-3 py-2.5 rounded-xl border text-sm leading-relaxed' style={{
+          background:'#eef2ff',
+          borderColor:'#c7d2fe',
+          color:'#3730a3',
+        }}>
+          <span className='font-semibold'> Why this matters:</span> Without a Job description AI generates a generic resume. With a JD, it injects the exact keywords that company&apos;s ATS is scanning for - dramatically increasing your chances of passing the first filter.
+        </div>
+        <textarea  value={data.jdText || ''}
+        onChange={e => onChange({jdText: e.target.value})}
+        placeholder={`Paster the full job-description here...\n\nExample:\nWe are looking for a Software Development Engineer with experience in React.js, Node.js, and AWS. The candidate should have strong knowledge of data structures, REST API design, and agile development practices. Experience with PostgreSQL and Docker is a plus...`}
+        rows={8}
+        className='w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-1 resize-y text-gray-500'
+        style={{
+          borderColor: data.jdText ? '#4f46e5' : undefined,
+          outlineColor:'#4f46e5',
+        }}
+        />
+
+        <div className='flex items-center justify-between mt-1'>
+          <p className=' text-xs text-gray-400'>
+            Copy and paste from LinkedIn, Indeed, Internshala or company careers page
+          </p>
+          {data.jdText && (
+            <p className='text-xs font-medium'
+            style={{color:'#059669'}}>
+              ✓ JD added — resume will be tailored
+            </p>
+          )}
+        </div>
       </div>
     </div>
   )

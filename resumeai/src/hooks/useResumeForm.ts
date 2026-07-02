@@ -1,4 +1,3 @@
-import { is } from 'zod/locales';
 import { FormData, PersonalInfo,Education,Project, Experience, TargetInfo, SkillGroup } from '../../types/resume';
 'use-client'
 import { useState,useEffect,useCallback } from "react"
@@ -45,6 +44,7 @@ const defaultTarget: TargetInfo = {
   experience: 'Fresher',
   specificCompany: '',
   about: '',
+  jdText:'', // Updated in phase 2
 }
 
 const defaultFormData: FormData = {
@@ -55,6 +55,9 @@ const defaultFormData: FormData = {
     frontend: [],
     backend: [],
     tools: [],
+    aiml:[],
+    framework:[],
+    vector_databases:[]
   },
   projects: [{ ...defaultProject }],
   experience: [],
@@ -69,40 +72,25 @@ const STORAGE_KEY = 'resumeai_form_data';
 const STEP_KEY='resumeai_current_step';
 
 export function useResumeForm() {
-  const [formData,setFormData] = useState<FormData>(()=>{
-    if (typeof window ==='undefined'){
-      return defaultFormData
-    }
+  const [formData,setFormData] = useState<FormData>(defaultFormData)
+
+
+  const [currentStep,setCurrentStep] = useState(1)
+
+
+  const [isLoaded, setIsLoaded] = useState(false)
+
+  useEffect(()=>{
     try {
       const saved = sessionStorage.getItem(STORAGE_KEY)
-      return saved ? JSON.parse(saved) : defaultFormData
-    }
-    catch{
-      return defaultFormData
-    }
-  })
-
-
-  const [currentStep,setCurrentStep] = useState(()=>{
-    if(typeof window === 'undefined'){
-      return 1;
-    }
-
-    try{
       const savedStep = sessionStorage.getItem(STEP_KEY)
-      return savedStep ? parseInt(savedStep,10): 1
+      if(saved) setFormData(JSON.parse(saved))
+      if(savedStep) setCurrentStep(parseInt(savedStep,10))
+    } catch (error) {
+      
     }
-    catch {
-      return 1;
-    }
-  })
-
-
-  // const [isLoaded, setIsLoaded] = useState(false)
-
-  // useEffect(()=>{
-  //   setIsLoaded(true)
-  // },[])
+    setIsLoaded(true)
+  },[])
 
   useEffect(()=>{
     try{
@@ -148,7 +136,7 @@ export function useResumeForm() {
   },[])
 
   const updateSkill = useCallback((
-    category:'languages'|'frontend'|'backend'|'tools',
+    category:'languages'|'frontend'|'backend'|'tools'|'aiml'|'framework'|'vector_databases',
     items: string[]
   )=>{
     setFormData(prev=>({
@@ -255,6 +243,7 @@ export function useResumeForm() {
     nextStep,
     prevStep,
     resetForm,
+    isLoaded,
   }
 }
 

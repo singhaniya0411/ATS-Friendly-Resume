@@ -70,6 +70,19 @@ function ResumeCard({
         </div>
       )}
 
+      {isGenerated && (resume as any).jd_match_score > 0 && (
+        <div
+          className="flex items-center gap-2 mb-3 px-2.5 py-1.5 rounded-lg text-xs"
+          style={{ background: '#dcfce7', color: '#166534' }}
+        >
+          <span>🎯</span>
+          <span className="font-medium">
+            JD Match: {(resume as any).jd_match_score}%
+          </span>
+        </div>
+      )}
+
+
       {/* Action buttons */}
       <div className="space-y-2">
         {isPaid ? (
@@ -111,6 +124,16 @@ function ResumeCard({
           </Link>
         )}
       </div>
+
+      {isPaid && (
+      <Link
+        href={`/edit/${resume.id}`}
+        className="w-full flex items-center justify-center gap-2 text-sm font-medium py-2 rounded-xl transition-colors border mt-1"
+        style={{ borderColor: '#e2e8f0', color: '#4f46e5', background: '#eef2ff' }}
+      >
+        ✏️ Edit &amp; Regenerate
+      </Link>
+      )}
     </div>
   )
 }
@@ -292,6 +315,8 @@ export default function DashboardPage() {
               ))}
             </div>
           )}
+
+          
 
           {/* Upsell banner — shown when user has free resumes */}
           {!loading && resumes.some(r => r.status === 'generated') && (

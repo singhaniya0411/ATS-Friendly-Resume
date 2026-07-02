@@ -49,6 +49,7 @@ export interface TargetInfo {
   experience: string    // "Fresher" | "0-1 year" | "1-2 years"
   specificCompany: string
   about: string         // free text — anything extra
+  jdText: string
 }
 
 export interface FormData {
@@ -59,6 +60,9 @@ export interface FormData {
     frontend: string[]
     backend: string[]
     tools: string[]
+    aiml: string[]
+    framework: string[]
+    vector_databases: string[]
   }
   projects: Project[]
   experience: Experience[]
@@ -172,4 +176,24 @@ export interface PaymentOrderResponse {
   currency?: string
   keyId?: string
   error?: string
+}
+
+// Phase 2 Types
+export interface KeywordAnalysis {
+  present: string[]
+  missing: string[]
+}
+
+export interface JdMatchResult {
+  score: number
+  reason : string
+  keywords: KeywordAnalysis
+}
+
+export interface ResumeRowV2 extends ResumeRow{
+  jd_text: string | null
+  jd_match_score: number
+  jd_match_reason: string | null
+  keywords_present: string[]
+  keywords_missing: string[]
 }
