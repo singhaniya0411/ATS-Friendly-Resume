@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createRouteClient, createAdminClient } from '@/lib/supabase/server'
 import { verifyPaymentSignature } from '@/lib/razorpay'
+import { sendResumeReadyEmail } from '@/lib/resend'
 
 export async function POST(request: Request) {
   try {
@@ -80,15 +81,18 @@ export async function POST(request: Request) {
     }
 
     // ─── Trigger email (non-blocking) ───
-    fetch(`${process.env.NEXT_PUBLIC_APP_URL}/api/email`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        resumeId,
-        userEmail: session.user.email,
-        userName: session.user.user_metadata?.full_name || 'there',
-      }),
-    }).catch(err => console.error('[verify] Email trigger failed:', err))
+    try {
+  await sendResumeReadyEmail({
+    to: session.user.email || '',
+    name: session.user.user_metadata?.full_name || 'there',
+    resumeId,
+    appUrl: process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000',
+  })
+  console.log('[verify] Email sent to:', session.user.email)
+} catch (emailError) {
+  // Non-fatal — log but don't fail the payment verification
+  console.error('[verify] Email send failed:', emailError)
+}
 
     return NextResponse.json({ success: true, resumeId })
 

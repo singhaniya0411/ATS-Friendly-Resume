@@ -4,6 +4,8 @@ import { FormData, ResumeJSON, JdMatchResult } from '@/../types/resume'
 // MAIN RESUME PROMPT
 // ─────────────────────────────────────────────
 
+
+
 export function buildResumePrompt(formData: FormData): string {
   const { personal, education, skills, projects, experience, target } = formData
   const hasJd = target.jdText && target.jdText.trim().length > 50
