@@ -155,28 +155,35 @@ export default function ResumeForm(
     }
 
     // ─── REGENERATE MODE: use existing resume ID ───
-    if (mode === 'regenerate' && existingResumeId) {
-      const response = await fetch('/api/regenerate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          formData: form.formData,
-          resumeId: existingResumeId,
-        }),
-      })
-      const result = await response.json()
-      console.log(response.status)
-      console.log(result)
+  if (mode === 'regenerate' && existingResumeId) {
+    const response = await fetch('/api/regenerate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        formData: form.formData,
+        resumeId: existingResumeId,
+      }),
+    })
+    const result = await response.json()
 
-      if (!response.ok || !result.success) {
-        throw new Error(result.error || 'Regeneration failed')
+    if (!response.ok || !result.success) {
+      if (result.code === 'REGEN_LIMIT') {
+        setError(
+          'You have used your 3 free regenerations for this resume. To regenerate with new profile data, please generate a fresh resume for ₹49. JD and role changes are always free.'
+        )
+      } else {
+        setError(result.error || 'Regeneration failed')
       }
-
       clearInterval(interval)
-      form.resetForm()
-      router.push(`/preview?id=${existingResumeId}&regenerated=true`)
+      setIsGenerating(false)
       return
     }
+
+    clearInterval(interval)
+    form.resetForm()
+    router.push(`/preview?id=${existingResumeId}&regenerated=true`)
+    return   // ← ADD THIS
+  }
 
     // ─── GENERATE MODE: create new DB row ───
     const { data: resumeRow, error: insertError } = await supabase
@@ -305,8 +312,9 @@ export default function ResumeForm(
             disabled={isGenerating}
             className="px-8 py-2.5 text-sm font-semibold bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-50 transition-colors shadow-sm flex items-center gap-2"
           >
-            {mode==='regenerate'?'🔄 Regenerate Resume' : '✨ Generate My Resume'}
-            ✨ Generate My Resume
+            {mode === 'regenerate'
+              ? '🔄 Regenerate Resume'
+              : '✨ Generate My Resume'}
           </button>
         )}
       </div>

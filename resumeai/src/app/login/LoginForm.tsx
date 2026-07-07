@@ -1,81 +1,102 @@
 'use client'
-import { useEffect, useState } from 'react'
-import { useSearchParams, useRouter } from 'next/navigation'
-import { createClient } from '@/lib/supabase/client'
+import { useEffect,useState } from "react"
+import { useSearchParams,useRouter } from "next/navigation"
+import { createClient} from '@/lib/supabase/client'
+import Link from "next/link"
+import { tr } from "zod/locales"
+import { includes } from "zod"
 
-export default function LoginForm() {
-  const searchParams = useSearchParams()
+export default function LoginForm(){
+  const searchParams=useSearchParams()
   const router = useRouter()
   const next = searchParams.get('next') || '/generate'
   const supabase = createClient()
 
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [googleLoading, setGoogleLoading] = useState(false)
-  const [error, setError] = useState('')
+  const [email,setEmail] = useState('')
+  const [password,setPassword] = useState('')
+  const [loading,setLoading] = useState(false)
+  const[googleLoading,setGoogleLoading] = useState(false)
+  const [error,setError] = useState('')
 
-  useEffect(() => {
+  useEffect(()=>{
     const urlError = searchParams.get('error')
-    if (urlError) setError(decodeURIComponent(urlError))
+    if(urlError) {setError(decodeURIComponent(urlError))}
 
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session) router.push(next)
+    supabase.auth.getSession().then(({data:{session}})=>{
+      if(session){
+        router.push(next)
+      }
     })
-  }, [])
+  },[])
 
   async function handleGoogleLogin() {
     setGoogleLoading(true)
     setError('')
-    const { error: authError } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: {
-        redirectTo: `${window.location.origin}/auth/callback?next=${next}`,
-      },
+    const {error:authError} = await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:`${window.location.origin}/auth/callback?next=${next}`,},
     })
-    if (authError) {
+
+    if(authError){
       setError(authError.message)
       setGoogleLoading(false)
     }
   }
 
-  async function handlePasswordLogin(e: React.FormEvent) {
+  async function handleEmailLogin(e:React.FormEvent) {
     e.preventDefault()
-    if (!email || !password) return
+    if(!email || !password){
+      return
+    }
     setLoading(true)
     setError('')
-    const { error: authError } = await supabase.auth.signInWithPassword({ email, password })
-    if (authError) {
-      setError(authError.message)
+
+    const {error:authError} = await supabase.auth.signInWithPassword({email,password})
+
+    if(authError){
+      if(authError.message,includes('Invlaids login credentials')){
+        setError('Wrong email or password. New user? Sign up first.')
+      } else if(authError.message.includes('Email not confirmed')){
+        setError('Please verify your email first. Check your inbox for a confirmation link.')
+      }else{
+        setError(authError.message)
+      }
       setLoading(false)
-    } else {
+    }else{
       router.push(next)
     }
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 flex items-center justify-center px-4">
+    <main className="min-h-screen flex items-center justify-center px-4"
+      style={{ background: 'linear-gradient(135deg, #eef2ff 0%, #ffffff 50%, #f5f3ff 100%)' }}>
       <div className="w-full max-w-sm">
+
+        {/* Logo */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-12 h-12 bg-indigo-600 rounded-xl mb-3">
-            <span className="text-white text-xl font-bold">R</span>
-          </div>
-          <h1 className="text-2xl font-bold text-gray-900">ResumeAI</h1>
-          <p className="text-sm text-gray-500 mt-1">Sign in to generate your ATS resume</p>
+          <Link href="/" className="inline-flex flex-col items-center gap-2">
+            <div className="w-12 h-12 rounded-xl flex items-center justify-center"
+              style={{ background: '#4f46e5' }}>
+              <span className="text-white text-xl font-bold">R</span>
+            </div>
+            <span className="text-xl font-bold text-gray-900">ResumeAI</span>
+          </Link>
+          <p className="text-sm text-gray-500 mt-2">Sign in to your account</p>
         </div>
 
         <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+
           {error && (
-            <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg">
-              <p className="text-sm text-red-700">{error}</p>
+            <div className="mb-4 p-3 rounded-xl border text-sm"
+              style={{ background: '#fef2f2', borderColor: '#fecaca', color: '#991b1b' }}>
+              {error}
             </div>
           )}
 
+          {/* Google */}
           <button
             onClick={handleGoogleLogin}
             disabled={googleLoading}
-            className="w-full flex items-center justify-center gap-3 border border-gray-300 rounded-xl py-3 px-4 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-60 transition-colors mb-4"
-          >
+            className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl border text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-60 transition-all mb-4"
+            style={{ borderColor: '#d1d5db' }}>
             {googleLoading ? (
               <div className="w-4 h-4 border-2 border-gray-400 border-t-transparent rounded-full animate-spin" />
             ) : (
@@ -89,20 +110,23 @@ export default function LoginForm() {
             {googleLoading ? 'Redirecting...' : 'Continue with Google'}
           </button>
 
+          {/* Divider */}
           <div className="flex items-center gap-3 mb-4">
             <div className="flex-1 h-px bg-gray-200" />
-            <span className="text-xs text-gray-400">or</span>
+            <span className="text-xs text-gray-400">or sign in with email</span>
             <div className="flex-1 h-px bg-gray-200" />
           </div>
 
-          <form onSubmit={handlePasswordLogin} className="space-y-3">
+          {/* Email/password */}
+          <form onSubmit={handleEmailLogin} className="space-y-3">
             <input
               type="email"
               value={email}
               onChange={e => setEmail(e.target.value)}
               placeholder="Email address"
               required
-              className="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-gray-500"
+              className="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-1 transition-colors text-gray-600"
+              style={{ '--tw-ring-color': '#4f46e5' } as any}
             />
             <input
               type="password"
@@ -110,18 +134,29 @@ export default function LoginForm() {
               onChange={e => setPassword(e.target.value)}
               placeholder="Password"
               required
-              className="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-gray-500"
+              className="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm text-gray-600 focus:outline-none focus:ring-1 transition-colors"
             />
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-indigo-600 text-white font-semibold py-2.5 rounded-xl hover:bg-indigo-700 disabled:opacity-50 transition-colors text-sm"
-            >
-              {loading ? 'Signing in...' : 'Sign in with email →'}
+              className="w-full font-semibold py-2.5 rounded-xl text-sm text-white disabled:opacity-50 transition-all"
+              style={{ background: '#4f46e5' }}>
+              {loading ? 'Signing in...' : 'Sign in →'}
             </button>
           </form>
+
+          {/* Link to signup */}
+          <p className="text-center text-sm text-gray-500 mt-4">
+            New to ResumeAI?{' '}
+            <Link href={`/signup?next=${next}`}
+              className="font-semibold"
+              style={{ color: '#4f46e5' }}>
+              Create account
+            </Link>
+          </p>
         </div>
       </div>
     </main>
   )
+
 }

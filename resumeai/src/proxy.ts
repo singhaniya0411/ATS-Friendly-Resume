@@ -2,7 +2,7 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
 const PROTECTED_ROUTES = ['/dashboard', '/preview', '/success']
-const AUTH_ROUTES = ['/login']
+const AUTH_ROUTES = ['/login','/signup']
 
 // Renamed from 'middleware' to 'proxy' — required in Next.js 16
 export async function proxy(request: NextRequest) {
