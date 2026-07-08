@@ -107,7 +107,7 @@ export default function EditContent() {
           {/* Regen counter — now works because freeRegensLeft is component state */}
           {freeRegensLeft > 0 ? (
             <p className="text-xs text-center mt-2" style={{ color: '#6b7280' }}>
-              {freeRegensLeft} free regeneration{freeRegensLeft !== 1 ? 's' : ''} remaining
+              {freeRegensLeft} free regeneration{freeRegensLeft !== 1 ? 's ' : ''} remaining
               &nbsp;·&nbsp; JD changes are always free
             </p>
           ) : (

@@ -79,15 +79,23 @@ function HeroSection() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-12">
           <Link
             href="/generate"
-            className="w-full sm:w-auto font-bold rounded-xl text-base transition-all hover:-translate-y-0.5 sm:text-xs md:text-sm"
-            style={{ background: '#ffffff', color: '#1e1b4b' ,paddingTop:'4px', paddingBottom:'4px'}}
+            className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+            style={{
+              background: "#ffffff",
+              color: "#1e1b4b",
+            }}
           >
-            ✨ Generate my resume — free preview
+            ✨ Generate my resume — Free Preview
           </Link>
+
           <a
             href="#how-it-works"
-            className="w-full sm:w-auto font-medium rounded-xl text-base border transition-all"
-            style={{ borderColor: 'rgba(165,180,252,0.5)', color: '#c7d2fe', background: 'transparent',paddingTop:'4px', paddingBottom:'4px' }}
+            className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold text-sm border transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/10"
+            style={{
+              borderColor: "rgba(165,180,252,0.5)",
+              color: "#c7d2fe",
+              background: "transparent",
+            }}
           >
             See how it works →
           </a>
