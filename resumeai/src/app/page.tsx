@@ -462,6 +462,24 @@ function PricingSection() {
           </p>
         </div>
 
+        
+
+        <div
+          className="p-5 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6"
+          style={{ background: '#dcfce7', color: '#166534' }}>
+          <div>
+            <p className="font-bold ">🎉 Limited time offer</p>
+            <p className="text-sm  mt-0.5" style={{color:'#22c55e'}}>
+              First 50 resumes · Free · ₹0
+            </p>
+          </div>
+          <span
+            className="text-xs font-bold px-3 py-1.5 rounded-full shrink-0"
+            style={{ background: '#fef3c7', color: '#92400e' }}>
+            Offer Ending Soon
+          </span>
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-stretch">
           {/* Free */}
           <div className="rounded-2xl flex flex-col border-2 border-gray-200 bg-white" style={{padding:'20px'}}>
@@ -507,6 +525,7 @@ function PricingSection() {
             style={{ background: '#1e1b4b', borderColor: '#4f46e5', padding:'20px'}}>
             {/* Badge */}
             
+
 
             <div className="mb-5 relative overflow-visible">
               <span className="font-bold text-xl mb-1" style={{ color: '#c7d2fe' }}>

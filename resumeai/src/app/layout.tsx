@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import Script from 'next/script'
+import OfferBanner from '@/components/ui/OfferBanner'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -62,6 +63,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
+        <OfferBanner/>
         {children}
         <Script
           src="https://checkout.razorpay.com/v1/checkout.js"
