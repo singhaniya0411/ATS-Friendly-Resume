@@ -8,7 +8,7 @@ export const metadata = {
 }
 
 export default function PrivacyPage() {
-  const lastUpdated = 'July 7, 2025'
+  const lastUpdated = 'July 7, 2026'
 
   return (
     <>

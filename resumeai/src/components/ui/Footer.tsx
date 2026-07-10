@@ -60,7 +60,7 @@ export default function Footer() {
 
         <div className="border-t border-gray-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-400">
           <div className="flex flex-col sm:flex-row items-center gap-1 sm:gap-2 text-center sm:text-left">
-            <p>© 2025 ResumeAI.</p> 
+            <p>© 2026 ResumeAI.</p> 
             <p>All rights reserved.</p>
           </div>
           
